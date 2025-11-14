@@ -12,7 +12,7 @@ const AddProductPage = () => {
   });
 
   const createProduct = () => {
-    if (!(product.title || product.price)) {
+    if (!(product.title && product.price)) {
       alert("Product must have a tilte and a price");
       return;
     }
