@@ -1,17 +1,24 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import ReactDOM from "react-dom/client";
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import ProductsPage from "./page/ProductsPage";
+import ShowProductPage from "./page/ShowProductPage";
+import AddProductPage from "./page/AddProductPage";
+import EditProductPage from "./page/EditProductPage";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <App />
+    <BrowserRouter>
+      <Routes>
+        <Route index element={<Navigate to={"/products"} replace />} />
+        <Route>
+          <Route path="products" element={<ProductsPage />} />
+          <Route path="products/new" element={<AddProductPage />} />
+          <Route path="products/show/:id" element={<ShowProductPage />} />
+          <Route path="products/edit/:id" element={<EditProductPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   </React.StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
